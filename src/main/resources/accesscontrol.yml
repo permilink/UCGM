@@ -1,0 +1,25 @@
+rules:
+  - subject: admin
+    blockchain: CID-001
+    contract: BridgeConfig
+    asset: FeeRate
+    operations: [C, R, U, D]
+
+  - subject: manager
+    blockchain: CID-001
+    contract: AssetManager
+    asset: UserBalance
+    operations: [R, U]
+
+  - subject: auditor
+    blockchain: "*" # Wildcard to indicate all blockchains
+    contract: TraceabilityLog
+    asset: AuditRecords
+    operations: [R]
+
+  - subject: guest
+    blockchain: CID-003
+    contract: PriceOracle
+    asset: ExchangeRate
+    operations: [R]
+  ##can add more user roles and permissions here
